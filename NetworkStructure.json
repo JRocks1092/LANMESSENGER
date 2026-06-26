@@ -1,0 +1,174 @@
+{
+    "url": "http://localhost:8000/",
+    "Requests": [
+        {
+            "Method": "POST",
+            "Path": "admin/login",
+            "Description": "",
+            "Response": {
+                "Status": "success",
+                "Message": "User registered successfully",
+                "Data": {
+                    "UserID": "USR_001",
+                    "Username": "jishnu",
+                    "Email": "jishnu@gmail.com",
+                    "Role": "client"
+                }
+            },
+            "Body": {
+                "Username": "string",
+                "Email": "string",
+                "PhoneNumber": "string",
+                "Password": "string",
+                "Role": "client/admin"
+            }
+        },
+        {
+            "Method": "POST",
+            "Path": "user/login",
+            "Description": "Authenticate user",
+            "Response": {
+                "Status": "success",
+                "Message": "Login successful",
+                "Data": {
+                    "UserID": "USR_001",
+                    "Username": "jishnu",
+                    "Role": "client",
+                    "AccessToken": "jwt_token_here"
+                }
+            },
+            "Body": {
+                "Email": "string",
+                "Password": "string"
+            }
+        },
+        {
+            "Method": "POST",
+            "Path": "vacancy/create",
+            "Description": "Admin creates vacancy",
+            "Response": {
+                "Status": "success",
+                "Message": "Vacancy created successfully",
+                "Data": {
+                    "VacancyID": "VAC_001"
+                }
+            },
+            "Body": {
+                "AdminID": "string",
+                "Title": "string",
+                "Description": "string",
+                "Requirements": "string"
+            }
+        },
+        {
+            "Method": "GET",
+            "Path": "vacancy/list",
+            "Description": "Get all vacancies",
+            "Response": {
+                "Status": "success",
+                "Data": [
+                    {
+                        "VacancyID": "VAC_001",
+                        "Title": "Backend Developer",
+                        "Description": "FastAPI backend role",
+                        "Requirements": "Python, FastAPI",
+                        "CreatedAt": "timestamp"
+                    }
+                ]
+            }
+        },
+        {
+            "Method": "POST",
+            "Path": "application/apply",
+            "Description": "Apply for a vacancy",
+            "Response": {
+                "Status": "success",
+                "Message": "Application submitted successfully",
+                "Data": {
+                    "ApplicationID": "APP_001",
+                    "Status": "Pending"
+                }
+            },
+            "Body": {
+                "VacancyID": "string",
+                "UserID": "string",
+                "DocumentReference": "resume.pdf"
+            }
+        },
+        {
+            "Method": "GET",
+            "Path": "application/user",
+            "Description": "Get applications of logged-in user",
+            "Response": {
+                "Status": "success",
+                "Data": [
+                    {
+                        "ApplicationID": "APP_001",
+                        "VacancyID": "VAC_001",
+                        "Status": "Reviewed",
+                        "AppliedAt": "timestamp"
+                    }
+                ]
+            }
+        },
+        {
+            "Method": "GET",
+            "Path": "analytics/application/{ApplicationID}",
+            "Description": "Get AI resume analytics",
+            "Response": {
+                "Status": "success",
+                "Data": {
+                    "OverallScore": 82,
+                    "Rating": "Good",
+                    "Strengths": [
+                        "Strong backend skills",
+                        "Good project experience"
+                    ],
+                    "AreasToImprove": [
+                        "Improve resume formatting"
+                    ],
+                    "SectionBreakdownPercentage": {
+                        "Skills": 90,
+                        "Projects": 85,
+                        "Experience": 70
+                    },
+                    "KeywordAnalysis": {
+                        "MatchedKeywords": [
+                            "FastAPI",
+                            "Docker"
+                        ],
+                        "MissingKeywords": [
+                            "Kubernetes"
+                        ]
+                    },
+                    "FinalSummary": "Candidate has strong backend development skills."
+                }
+            }
+        },
+        {
+            "Method": "GET",
+            "Path": "notifications/user/{UserID}",
+            "Description": "Get notifications of user",
+            "Response": {
+                "Status": "success",
+                "Data": [
+                    {
+                        "NotificationID": "NOT_001",
+                        "Message": "Your application has been reviewed",
+                        "IsRead": false,
+                        "CreatedAt": "timestamp"
+                    }
+                ]
+            }
+        },
+        {
+            "Method": "PUT",
+            "Path": "notifications/read/{NotificationID}",
+            "Description": "Mark notification as read",
+            "Response": {
+                "Status": "success",
+                "Message": "Notification marked as read"
+            }
+        }
+    ]
+}
